@@ -1,0 +1,41 @@
+[this page is under development]
+
+# The problem VacheTache tries to solve
+
+When doing automatic tests you need to populate your classes with data.  
+VacheTache is a helping library to do this quickly and in an ordered manner.
+
+## What not to do
+The naïve solution is to enter, by hand, some more or less random data into your objects. This has a number of drawbacks:  
+1) Hand coding, even thought it is "asdf", "qwerty", 1234 and 111 is a waste of time.
+1) Your testing code gets filled with a lot of random data so it is hard to see what is really tested.
+1) "asdf" is really not appropriate data for, say, `customer.Name`.
+
+Bad code:
+
+    private void NumberOfActiveProjects_given_SeveralProjects_should_ReturnNumberOfActiveProjects()
+    {
+        // Arrange.
+        var sut = new Customer{
+            Name = "asdf",
+        Company = new Company{
+            Name = "asdf",
+        },
+        Projects = new []{
+            new Project{
+                Name = "asdf1", 
+                Active = false
+            },
+            new Project{
+                Name = "asdf1",
+                Active = true
+           }
+        }
+
+        // Act.
+        var result = sut.NumberOfProjects();
+
+        // Assert.
+        Assert.AreEqual(1, result);
+    }
+
