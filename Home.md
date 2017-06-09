@@ -2,8 +2,8 @@
 
 # The problem VacheTache tries to solve
 
-When doing automatic tests you need to populate your classes with data.  
-VacheTache is a helping library to do this quickly and in an ordered manner.
+When doing automatic tests you need to _populate your classes with data_.  
+VacheTache is a helping library to do this _quickly and in an ordered manner_.
 
 ## What to do
 
