@@ -36,18 +36,19 @@ Bad code:
         // Arrange.
         var sut = new Customer{
             Name = "asdf",
-        Company = new Company{
-            Name = "asdf",
-        },
-        Projects = new []{
-            new Project{
-                Name = "asdf1", 
-                Active = false
+            Company = new Company{
+                Name = "asdf",
             },
-            new Project{
-                Name = "asdf2",
-                Active = true
-           }
+            Projects = new []{
+                new Project{
+                    Name = "asdf1", 
+                    Active = false
+                },
+                new Project{
+                    Name = "asdf2",
+                    Active = true
+               }
+            }
         }
 
         // Act.
