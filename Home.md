@@ -23,6 +23,8 @@ VacheTache is a helping library to do this quickly and in an ordered manner.
         Assert.IsTrue(result.Single().Active);
     }
 
+Behind the scenes the Customer gets a Name and Company and this Company gets a Name as all are mandatory. The Projects get unique names since the business rules are such and this is explicitly coded into the construct where it can be read, commented and version managed.
+
 ## What not to do
 The naïve solution is to enter, by hand, some more or less random data into your objects. This has a number of drawbacks:  
 1) Hand coding, even thought it is "asdf", "qwerty", 1234 and 111 is a waste of time.
@@ -55,8 +57,8 @@ Bad code:
         var result = sut.ActiveProjects();
 
         // Assert.
-        // Assert.
         Assert.AreEqual(1, result);
         Assert.IsTrue(result.Single().Active);
     }
 
+In the example above it is hard to figure out what in the sut that is involved in the test and what is needed just to setup the model. What is the Customer doing? Why is there a Company? Is the Name of the Projects important?
