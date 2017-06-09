@@ -5,6 +5,23 @@
 When doing automatic tests you need to populate your classes with data.  
 VacheTache is a helping library to do this quickly and in an ordered manner.
 
+## What to do
+
+    private void NumberOfActiveProjects_given_SeveralProjects_should_ReturnNumberOfActiveProjects()
+    {
+        // Arrange.
+        var sut = One<Customer>()
+            .With(One<Project>(active:true)) // Strictly not necessary as active=true is standard behaviour.
+            .And
+            .With(One<Project>(active:false));
+
+        // Act.
+        var result = sut.NumberOfProjects();
+
+        // Assert.
+        Assert.AreEqual(1, result);
+    }
+
 ## What not to do
 The naïve solution is to enter, by hand, some more or less random data into your objects. This has a number of drawbacks:  
 1) Hand coding, even thought it is "asdf", "qwerty", 1234 and 111 is a waste of time.
@@ -27,7 +44,7 @@ Bad code:
                 Active = false
             },
             new Project{
-                Name = "asdf1",
+                Name = "asdf2",
                 Active = true
            }
         }
