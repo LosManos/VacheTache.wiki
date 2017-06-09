@@ -7,7 +7,7 @@ VacheTache is a helping library to do this quickly and in an ordered manner.
 
 ## What to do
 
-    private void NumberOfActiveProjects_given_SeveralProjects_should_ReturnNumberOfActiveProjects()
+    private void ActiveProjects_given_SeveralProjects_should_ReturnOnlyActiveProjects()
     {
         // Arrange.
         var sut = One<Customer>()
@@ -16,10 +16,11 @@ VacheTache is a helping library to do this quickly and in an ordered manner.
             .With(One<Project>(active:false));
 
         // Act.
-        var result = sut.NumberOfProjects();
+        var result = sut.ActiveProjects();
 
         // Assert.
         Assert.AreEqual(1, result);
+        Assert.IsTrue(result.Single().Active);
     }
 
 ## What not to do
@@ -30,7 +31,7 @@ The naïve solution is to enter, by hand, some more or less random data into you
 
 Bad code:
 
-    private void NumberOfActiveProjects_given_SeveralProjects_should_ReturnNumberOfActiveProjects()
+    private void ActiveProjects_given_SeveralProjects_should_ReturnOnlyActiveProjects()
     {
         // Arrange.
         var sut = new Customer{
@@ -50,9 +51,11 @@ Bad code:
         }
 
         // Act.
-        var result = sut.NumberOfProjects();
+        var result = sut.ActiveProjects();
 
         // Assert.
+        // Assert.
         Assert.AreEqual(1, result);
+        Assert.IsTrue(result.Single().Active);
     }
 
