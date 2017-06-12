@@ -1,6 +1,11 @@
 [this page is under development]
 
-# The problem VacheTache tries to solve
+# The problem VacheTacheLibrary tries to solve
+
+To when coding (tests) you might need different types randomised values.  
+VacheTacheLibrary provides this.
+
+# The problem BusinessRandom tries to solve
 
 When doing automatic tests you need to _populate your classes with data_.  
 VacheTache is a helping library to do this _quickly and in an ordered manner_.
